@@ -1,0 +1,83 @@
+
+let DS = new Array(32).fill("?");
+
+function SET(i) { DS[i] = "1"; }
+function CLEAR(i) { DS[i] = "0"; }
+/*
+OR:
+0 OR 0 = 0
+0 OR 1 = 1
+1 OR 1 = 1
+0 OR ? = ?
+1 OR ? = 1 
+? OR ? = ?
+
+AND:
+0 AND 0 = 0
+0 AND 1 = 0
+1 AND 1 = 1
+0 AND ? = 0 
+1 AND ? = ?
+? AND ? = ?
+*/
+function OR(i, j) {
+    if (DS[i] === "1" || DS[j] === "1") DS[i] = "1";
+    else if (DS[i] === "0" && DS[j] === "0") DS[i] = "0";
+    else DS[i] = "?";
+}
+
+function AND(i, j) {
+    if (DS[i] === "0" || DS[j] === "0") DS[i] = "0";
+    else if (DS[i] === "1" && DS[j] === "1") DS[i] = "1";
+    else DS[i] = "?";
+}
+
+/*
+3          ← vêm aí 3 instruções
+SET 0      ← instrução 1
+CLEAR 1    ← instrução 2
+AND 2 2    ← instrução 3
+           ← fim desta sequência, imprime o registo
+Stdout: ??????????????????????????????01
+
+6          ← vêm aí 6 instruções
+SET 31     ← instrução 1
+SET 30     ← instrução 2
+CLEAR 29   ← instrução 3
+Stdout: 110?????????????????????????????
+
+AND 29 30  ← instrução 4
+Stdout: 111?????????????????????????????
+
+OR 29 30   ← instrução 5
+Stdout: 111?????????????????????????????
+
+AND 30 28  ← instrução 6
+Stdout: 1?1?????????????????????????????
+
+           ← fim desta sequência, imprime o registo
+Stdout: 1?1?????????????????????????????
+
+0          ← fim do input (valor especial de paragem)
+*/
+
+let line = readline();
+while (line !== null && line.trim() !== "0") {
+    let n = parseInt(line.trim());
+    DS = new Array(32).fill("?");
+    
+    for (let k = 0; k < n; k++) {
+        let parts = readline().trim().split(" ");
+        let op = parts[0];
+        let i = parseInt(parts[1]);
+        let j = parseInt(parts[2]);
+        
+        if (op === "SET")        SET(i);
+        else if (op === "CLEAR") CLEAR(i);
+        else if (op === "OR")    OR(i, j);
+        else if (op === "AND")   AND(i, j);
+    }
+    
+    print(DS.slice().reverse().join(""));
+    line = readline();
+}
